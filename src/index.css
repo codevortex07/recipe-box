@@ -1,0 +1,346 @@
+/* Ready-made styles for Recipe Box. The video doesn't type these. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root,
+.app {
+  --bg: #fffaf3;
+  --card: #ffffff;
+  --text: #2b2118;
+  --muted: #7a6a5c;
+  --line: #eadfd2;
+  --accent: #e8590c;
+  --accent-soft: #fff0e6;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app.dark {
+  --bg: #1c1917;
+  --card: #292524;
+  --text: #f5f0eb;
+  --muted: #b5a89b;
+  --line: #3f3a36;
+  --accent: #ff8a3d;
+  --accent-soft: #3b2a1f;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1, h2, h3 {
+  margin: 0 0 12px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.header nav {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.header nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.header nav a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: var(--card);
+  color: var(--text);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Search and status */
+.search {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 18px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.status {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.status.error {
+  color: #d9480f;
+}
+
+/* Recipe cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 14px;
+}
+
+.card h3 {
+  font-size: 17px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.save.saved {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Shopping list */
+.shopping {
+  max-width: 560px;
+}
+
+.shopping form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.shopping form input {
+  flex: 1;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.shopping ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shopping li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.shopping label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shopping li.done label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.remove {
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.left {
+  color: var(--muted);
+}
+
+/* Recipe page */
+.recipe {
+  max-width: 720px;
+}
+
+.recipe img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 12px 0 20px;
+}
+
+.back {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ingredients {
+  columns: 2;
+  margin-bottom: 16px;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.method {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* Used by the single-page header before React Router is added */
+.header nav > span {
+  padding: 8px 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Search box + category filter row */
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filters .search {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.filters select {
+  padding: 0 14px;
+  font: inherit;
+  font-size: 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.page-title h2 {
+  margin: 0;
+}
+
+.page-title select,
+.actions a {
+  padding: 8px 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.actions a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}

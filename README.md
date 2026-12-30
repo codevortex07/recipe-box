@@ -17,6 +17,43 @@ Recipe information comes from [TheMealDB](https://www.themealdb.com/).
 
 On the recipe search page, press `/` to focus the search box.
 
+## How the app is put together
+
+The main app keeps saved recipes and shopping-list items available across pages. Recipe search and details come from TheMealDB, while saved data and the theme are kept in the browser.
+
+```mermaid
+flowchart TD
+  main["main.jsx"] --> theme["ThemeProvider"]
+  theme --> browserRouter["BrowserRouter"]
+  browserRouter --> app["App.jsx\nShared saved recipes and shopping items"]
+  app --> header["Header\nNavigation, counts, theme toggle"]
+  app --> routes{"Routes"}
+
+  routes --> home["HomePage\nSearch and category filter"]
+  home --> debounce["useDebounce\n400 ms"]
+  debounce --> searchApi["api.js\nsearchRecipes"]
+  searchApi --> mealdb[("TheMealDB")]
+  mealdb --> searchApi
+  searchApi --> cards["RecipeCard components"]
+  cards -->|save or unsave| app
+
+  routes --> detail["RecipePage\n/recipe/:id"]
+  detail -->|get recipe by ID| recipeApi["api.js\ngetRecipe"]
+  recipeApi --> mealdb
+  detail -->|add ingredients| app
+
+  routes --> saved["SavedPage"]
+  app -->|saved recipes| saved
+  saved -->|save or unsave| app
+
+  routes --> shopping["ShoppingPage"]
+  app -->|shopping items| shopping
+  shopping -->|add, check, remove, clear| app
+
+  app --> storage[("localStorage\nsaved and shopping")]
+  theme --> themeStorage[("localStorage\ntheme")]
+```
+
 ## Run it locally
 
 You’ll need Node.js and npm installed.
